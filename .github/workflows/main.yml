@@ -49,7 +49,7 @@ on: # [push]
           - one
           - suki
           - hyper
-        default: both
+        default: one
       TG_RECIPENT:
         description: 'idk'
         required: false
