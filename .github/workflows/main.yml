@@ -24,7 +24,7 @@ on: # [push]
       KBRANCH:
         description: 'kernel branch'
         required: true
-        default: 'susfs'
+        default: 'next'
       NOTES:
         description: 'notes to print out'
         required: false
@@ -49,6 +49,7 @@ on: # [push]
           - one
           - suki
           - hyper
+          - fina
         default: one
       TG_RECIPENT:
         description: 'idk'
@@ -145,6 +146,12 @@ jobs:
               "hyper" )
                 bash ../tg_utils.sh msg "gh $RUN_NUM: HyperKSU patching enabled, patching"
                 bash ../ksu/hyper.sh
+                bash ../tg_utils.sh msg "gh $RUN_NUM: running compilation script(s): $COMPILERS"
+                bash ../build.sh "$COMPILERS"
+              ;;
+              "fina" )
+                bash ../tg_utils.sh msg "gh $RUN_NUM: FinaSU patching enabled, patching"
+                bash ../ksu/fina.sh
                 bash ../tg_utils.sh msg "gh $RUN_NUM: running compilation script(s): $COMPILERS"
                 bash ../build.sh "$COMPILERS"
               ;;
