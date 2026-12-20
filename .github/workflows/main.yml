@@ -47,8 +47,9 @@ on: # [push]
         options:
           - both
           - one
-          - ksu
-        default: ksu
+          - suki
+          - hyper
+        default: both
       TG_RECIPENT:
         description: 'idk'
         required: false
@@ -126,8 +127,12 @@ jobs:
               "both" )
                 bash ../tg_utils.sh msg "gh $RUN_NUM: running compilation script(s): $COMPILERS"
                 bash ../build.sh "$COMPILERS"
-                bash ../tg_utils.sh msg "gh $RUN_NUM: KernelSU and SuSFS patching enabled, patching"
-                bash ../ksu/applyPatches.sh
+                bash ../tg_utils.sh msg "gh $RUN_NUM: SukiSU patching enabled, patching"
+                bash ../ksu/suki.sh
+                bash ../tg_utils.sh msg "gh $RUN_NUM: running compilation script(s): $COMPILERS"
+                bash ../build.sh "$COMPILERS"
+                bash ../tg_utils.sh msg "gh $RUN_NUM: HyperKSU patching enabled, patching"
+                bash ../ksu/hyper.sh
                 bash ../tg_utils.sh msg "gh $RUN_NUM: running compilation script(s): $COMPILERS"
                 bash ../build.sh "$COMPILERS"
               ;;
@@ -135,9 +140,15 @@ jobs:
                 bash ../tg_utils.sh msg "gh $RUN_NUM: running compilation script(s): $COMPILERS"
                 bash ../build.sh "$COMPILERS"
               ;;
-              "ksu" )
-                bash ../tg_utils.sh msg "gh $RUN_NUM: KernelSU and SuSFS patching enabled, patching"
-                bash ../ksu/applyPatches.sh
+              "suki" )
+                bash ../tg_utils.sh msg "gh $RUN_NUM: SukiSU patching enabled, patching"
+                bash ../ksu/suki.sh
+                bash ../tg_utils.sh msg "gh $RUN_NUM: running compilation script(s): $COMPILERS"
+                bash ../build.sh "$COMPILERS"
+              ;;
+              "hyper" )
+                bash ../tg_utils.sh msg "gh $RUN_NUM: HyperKSU patching enabled, patching"
+                bash ../ksu/hyper.sh
                 bash ../tg_utils.sh msg "gh $RUN_NUM: running compilation script(s): $COMPILERS"
                 bash ../build.sh "$COMPILERS"
               ;;
